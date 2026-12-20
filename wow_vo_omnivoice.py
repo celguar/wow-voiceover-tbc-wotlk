@@ -1346,7 +1346,10 @@ def select_columns_ttszone(df, selected_zone, remove_bad_rows=False, check_bad_r
                 if audio.get('Output'):
                     result = None
                     if check_bad_rows:
-                        okcheck, result = tts_processor.evaluate_and_register_quest(row['quest'], row['source'], audio.get('Output'), row['Text'], remove_bad_rows)
+                        textToCheck = row['Text']
+                        if  row['vanilla_text'] != 0 and module_name != MODULE_NAMES[3]:
+                            textToCheck = row['vanilla_text']
+                        okcheck, result = tts_processor.evaluate_and_register_quest(row['quest'], row['source'], audio.get('Output'), textToCheck, remove_bad_rows)
                         if result['decision'] == "REGENERATE":
                             print(f"   Status: [{result['decision']}] | WER: {result['wer']*100}% | Reason: {result['reason']}")
 
@@ -1359,7 +1362,10 @@ def select_columns_ttszone(df, selected_zone, remove_bad_rows=False, check_bad_r
                 else:
                     result = None
                     if check_bad_rows:
-                        okcheck, result = tts_processor.evaluate_and_register_quest(row['quest'], row['source'], audio.get(module_name), row['Text'], False) # Do not remove downloaded files
+                        textToCheck = row['Text']
+                        if  row['vanilla_text'] != 0 and module_name != MODULE_NAMES[3]:
+                            textToCheck = row['vanilla_text']
+                        okcheck, result = tts_processor.evaluate_and_register_quest(row['quest'], row['source'], audio.get(module_name), textToCheck, False) # Do not remove downloaded files
                         if result['decision'] == "REGENERATE":
                             print(f"   Status: [{result['decision']}] | WER: {result['wer']*100}% | Reason: {result['reason']}")
 
@@ -1377,7 +1383,10 @@ def select_columns_ttszone(df, selected_zone, remove_bad_rows=False, check_bad_r
             if audio.get('Output'):
                 result = None
                 if check_bad_rows:
-                    okcheck, result = tts_processor.evaluate_and_register_quest(row['quest'], row['source'], audio.get('Output'), row['Text'], remove_bad_rows)
+                    textToCheck = row['Text']
+                    if  row['vanilla_text'] != 0 and module_name != MODULE_NAMES[3]:
+                        textToCheck = row['vanilla_text']
+                    okcheck, result = tts_processor.evaluate_and_register_quest(row['quest'], row['source'], audio.get('Output'), textToCheck, remove_bad_rows)
                     if result['decision'] == "REGENERATE":
                         print(f"   Status: [{result['decision']}] | WER: {result['wer']*100}% | Reason: {result['reason']}")
 
@@ -1470,7 +1479,10 @@ def select_columns_ttszone(df, selected_zone, remove_bad_rows=False, check_bad_r
             if audio.get('Output'):
                 result = None
                 if check_bad_rows:
-                    okcheck, result = tts_processor.evaluate_and_register_quest(row['quest'], row['source'], audio.get('Output'), row['Text'], remove_bad_rows)
+                    textToCheck = row['Text']
+                    if  row['vanilla_text'] != 0 and module_name != MODULE_NAMES[3]:
+                        textToCheck = row['vanilla_text']
+                    okcheck, result = tts_processor.evaluate_and_register_quest(row['quest'], row['source'], audio.get('Output'), textToCheck, remove_bad_rows)
                     if result['decision'] == "REGENERATE":
                         print(f"   Status: [{result['decision']}] | WER: {result['wer']*100}% | Reason: {result['reason']}")
 
@@ -1691,7 +1703,11 @@ def select_columns_ttszone_gossip(df, selected_zone, remove_bad_rows=False, chec
                 if audio.get('Output'):
                     result = None
                     if check_bad_rows:
-                        okcheck, result = tts_processor.evaluate_and_register_gossip(row['npc_name'], row['hash'], audio.get('Output'), row['Text'], remove_bad_rows)
+                        textToCheck = row['Text']
+                        if  row['vanilla_text'] != 0 and module_name != MODULE_NAMES[3]:
+                            textToCheck = row['vanilla_text']
+
+                        okcheck, result = tts_processor.evaluate_and_register_gossip(row['npc_name'], row['hash'], audio.get('Output'), textToCheck, remove_bad_rows)
                         if result['decision'] == "REGENERATE":
                             print(f"   Status: [{result['decision']}] | WER: {result['wer']*100}% | Reason: {result['reason']}")
 
@@ -1704,7 +1720,11 @@ def select_columns_ttszone_gossip(df, selected_zone, remove_bad_rows=False, chec
                 else:
                     result = None
                     if check_bad_rows:
-                        okcheck, result = tts_processor.evaluate_and_register_gossip(row['npc_name'], row['hash'], audio.get(module_name), row['Text'], False) # Do not remove downloaded files
+                        textToCheck = row['Text']
+                        if  row['vanilla_text'] != 0 and module_name != MODULE_NAMES[3]:
+                            textToCheck = row['vanilla_text']
+                            
+                        okcheck, result = tts_processor.evaluate_and_register_gossip(row['npc_name'], row['hash'], audio.get(module_name), textToCheck, False) # Do not remove downloaded files
                         if result['decision'] == "REGENERATE":
                             print(f"   Status: [{result['decision']}] | WER: {result['wer']*100}% | Reason: {result['reason']}")
 
@@ -1719,7 +1739,11 @@ def select_columns_ttszone_gossip(df, selected_zone, remove_bad_rows=False, chec
             if audio.get('Output'):
                 result = None
                 if check_bad_rows:
-                    okcheck, result = tts_processor.evaluate_and_register_gossip(row['npc_name'], row['hash'], audio.get('Output'), row['Text'], remove_bad_rows)
+                    textToCheck = row['Text']
+                    if  row['vanilla_text'] != 0 and module_name != MODULE_NAMES[3]:
+                        textToCheck = row['vanilla_text']
+                    
+                    okcheck, result = tts_processor.evaluate_and_register_gossip(row['npc_name'], row['hash'], audio.get('Output'), textToCheck, remove_bad_rows)
                     if result['decision'] == "REGENERATE":
                         print(f"   Status: [{result['decision']}] | WER: {result['wer']*100}% | Reason: {result['reason']}")
 
@@ -1870,7 +1894,11 @@ def select_columns_ttszone_gossip(df, selected_zone, remove_bad_rows=False, chec
             if audio.get('Output'):
                 result = None
                 if check_bad_rows:
-                    okcheck, result = tts_processor.evaluate_and_register_gossip(row['npc_name'], row['hash'], audio.get('Output'), row['Text'], remove_bad_rows)
+                    textToCheck = row['Text']
+                    if  row['vanilla_text'] != 0 and module_name != MODULE_NAMES[3]:
+                        textToCheck = row['vanilla_text']
+
+                    okcheck, result = tts_processor.evaluate_and_register_gossip(row['npc_name'], row['hash'], audio.get('Output'), textToCheck, remove_bad_rows)
                     if result['decision'] == "REGENERATE":
                         print(f"   Status: [{result['decision']}] | WER: {result['wer']*100}% | Reason: {result['reason']}")
 
@@ -3327,6 +3355,122 @@ def auto_fix_ttszone_full(df_orig, selected_zone, progress=gr.Progress()):
     # do all gossips
     auto_fix_ttszone_gossip(df_orig, display_df_gossip, selected_zone, progress)
 
+    return select_columns_ttszone_full(df_orig, selected_zone)[0]
+
+def auto_fix_ttszone_full_with_regenerate(df_orig, selected_zone, progress=gr.Progress()):
+    """
+    Like auto_fix_ttszone_full, but loops: generates missing voices,
+    then re-generates any bad (REGENERATE) rows up to 3 attempts.
+    """
+    import os
+
+    MAX_ATTEMPTS = 3
+    loop_count = 0
+
+    zone_df = df_orig.copy()
+    zone_df = zone_df[zone_df['zone'] == selected_zone]
+
+    # Clear whisper memory once at the start
+    tts_processor.free_memory_whisper()
+
+    while True:
+        loop_count += 1
+        progress(loop_count / (MAX_ATTEMPTS + 1), desc=f"Loop {loop_count}/{MAX_ATTEMPTS + 1}")
+        print(f"\n{'='*60}")
+        print(f"🔄 Loop {loop_count}: Running auto_fix_ttszone_full for zone '{selected_zone}'...")
+
+        # 1. Generate missing voices (same as auto_fix_ttszone_full)
+        display_df_quests = select_columns_ttszone(df_orig, selected_zone)[0].reset_index(drop=True)
+        auto_fix_ttszone(df_orig, display_df_quests, selected_zone, 'accept', progress)
+        auto_fix_ttszone(df_orig, display_df_quests, selected_zone, 'complete', progress)
+        auto_fix_ttszone(df_orig, display_df_quests, selected_zone, 'progress', progress)
+
+        display_df_gossip = select_columns_ttszone_gossip(df_orig, selected_zone)[0].reset_index(drop=True)
+        auto_fix_ttszone_gossip(df_orig, display_df_gossip, selected_zone, progress)
+
+        # 2. Run the same evaluation path as btn_remove_bad_ttszone_full,
+        #    which triggers whisper model load + evaluate_and_register_quest/gossip.
+        #    This populates tts_processor.problematic_quests / problematic_gossip
+        #    and deletes bad files.
+        progress((loop_count + 0.5) / (MAX_ATTEMPTS + 1), desc="Evaluating quality...")
+        select_columns_ttszone_full(df_orig, selected_zone, remove_bad='remove_bad')
+
+        # 3. Collect bad rows from the already-populated problematic dicts
+
+        bad_quests = []
+        for key, info in tts_processor.problematic_quests.items():
+            if info['decision'] == 'REGENERATE':
+                quest_id, text_type = key.rsplit('_', 1)
+                quest_rows = zone_df[zone_df['quest'].astype(str) == str(quest_id).strip()]
+                if not quest_rows.empty:
+                    bad_quests.append((quest_id, text_type))
+
+        bad_gossips = []
+        for key, info in tts_processor.problematic_gossip.items():
+            if info['decision'] == 'REGENERATE':
+                parts = key.rsplit('_', 1)
+                npc_name = parts[0]
+                text_hash = parts[1]
+                gossip_rows = zone_df[zone_df['templateText_race_gender_hash'] == text_hash]
+                if not gossip_rows.empty:
+                    bad_gossips.append((npc_name, text_hash))
+
+        total_bad = len(bad_quests) + len(bad_gossips)
+        print(f"   Bad quests: {len(bad_quests)}, Bad gossips: {len(bad_gossips)}, Total bad: {total_bad}")
+
+        # 4. If no bad rows, we're done
+        if total_bad == 0:
+            print(f"✅ No bad rows remaining after {loop_count} loop(s). Done.")
+            tts_processor.free_memory_whisper()
+            break
+
+        # 5. If we've hit max attempts, regenerate everything one last time
+        #    and leave bad files as-is (don't delete them so user can review)
+        if loop_count >= MAX_ATTEMPTS:
+            print(f"⚠️ Max attempts ({MAX_ATTEMPTS}) reached. Regenerating {total_bad} bad file(s) one last time and stopping...")
+
+            # Increment attempts for bad rows
+            # for quest_id, text_type in bad_quests:
+            #     key = f"{quest_id}_{text_type}"
+            #     if key in tts_processor.problematic_quests:
+            #         tts_processor.problematic_quests[key]["attempts"] += 1
+
+            # for npc_name, text_hash in bad_gossips:
+            #     key = f"{npc_name}_{text_hash}"
+            #     if key in tts_processor.problematic_gossip:
+            #         tts_processor.problematic_gossip[key]["attempts"] += 1
+
+            # Files were already deleted by the remove_bad evaluation above.
+            # Re-run generation to recreate them (leave as-is even if still bad).
+            display_df_quests = select_columns_ttszone(df_orig, selected_zone)[0].reset_index(drop=True)
+            auto_fix_ttszone(df_orig, display_df_quests, selected_zone, 'accept', progress)
+            auto_fix_ttszone(df_orig, display_df_quests, selected_zone, 'complete', progress)
+            auto_fix_ttszone(df_orig, display_df_quests, selected_zone, 'progress', progress)
+
+            display_df_gossip = select_columns_ttszone_gossip(df_orig, selected_zone)[0].reset_index(drop=True)
+            auto_fix_ttszone_gossip(df_orig, display_df_gossip, selected_zone, progress)
+
+            print(f"✅ Done. {total_bad} bad file(s) regenerated and left as-is.")
+            tts_processor.free_memory_whisper()
+            break
+
+        # 6. Increment attempts for bad rows, then loop to regenerate
+        print(f"   Re-generating {total_bad} bad file(s)...")
+
+        # for quest_id, text_type in bad_quests:
+        #     key = f"{quest_id}_{text_type}"
+        #     if key in tts_processor.problematic_quests:
+        #         tts_processor.problematic_quests[key]["attempts"] += 1
+
+        # for npc_name, text_hash in bad_gossips:
+        #     key = f"{npc_name}_{text_hash}"
+        #     if key in tts_processor.problematic_gossip:
+        #         tts_processor.problematic_gossip[key]["attempts"] += 1
+
+        # Clear whisper memory between loops
+        tts_processor.free_memory_whisper()
+
+    # Return final display
     return select_columns_ttszone_full(df_orig, selected_zone)[0]
 
 def get_quest_data(q_id):
@@ -5273,6 +5417,7 @@ with gr.Blocks(title="WoW Voiceover WebUI") as app:
             with gr.Group():
                 with gr.Row():
                     ttszone_fix_all_full = gr.Button("📥 Fix all VoiceOver Auto", variant="primary")
+                    ttszone_fix_all_full_with_regenerate = gr.Button("📥 Fix all VoiceOver Auto + Regenerate", variant="primary")
             with gr.Group():
                 with gr.Row():
                     dataframe_display_ttszone_full = gr.Dataframe(
@@ -5786,6 +5931,7 @@ with gr.Blocks(title="WoW Voiceover WebUI") as app:
     ttszone_fix_gossip.click(fn=auto_fix_ttszone_gossip, inputs=[df_state, dataframe_display_ttszone_gossip, selected_zones_ttszone_gossip], outputs=[dataframe_display_ttszone_gossip, ttszone_fix_gossip])
     
     ttszone_fix_all_full.click(fn=auto_fix_ttszone_full, inputs=[df_state, selected_zones_ttszone_full], outputs=[dataframe_display_ttszone_full])
+    ttszone_fix_all_full_with_regenerate.click(fn=auto_fix_ttszone_full_with_regenerate, inputs=[df_state, selected_zones_ttszone_full], outputs=[dataframe_display_ttszone_full])
     # dataframe_display_turtle.select(fn=on_cell_select, inputs=[dataframe_display_turtle],
     #                          outputs=[copy_trigger, quest_id, npc_name, tabs_container])
 

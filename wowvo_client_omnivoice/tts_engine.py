@@ -4277,6 +4277,15 @@ class TTSProcessor(TTSEngine):
         Transcribes audio with Whisper and compares it against target text to catch artifacts.
         """
         self.load_model_whisper()
+
+        # Check if audio exists
+        if not os.path.exists(audio_path):
+            return {
+                "wer": 1.0, "cer": 1.0, "decision": "REGENERATE", 
+                "reason": "Missing audio",
+                "label": "bad"
+            }
+        
         # 2. Transcribe the OmniVoice generated speech
         segments, info = self.model_whisper.transcribe(audio_path, batch_size=16)
         transcription = " ".join([segment.text for segment in segments])
@@ -5866,9 +5875,14 @@ class TTSProcessor(TTSEngine):
             # check if is problematic
             params = {}
             if self.should_regenerate_quest(quest_id, row['source']):
-                    params = {
-                    "temperature": 5.0,
-                    "class_temperature": 0.0,
+                key = f"{quest_id}_{row['source']}"
+                attempts = 1
+                if key in self.problematic_quests:
+                    attempts = self.problematic_quests[key]["attempts"]
+                    
+                params = {
+                    "temperature": (5.0 if attempts < 2 else 4.0),
+                    "class_temperature": (0.0 if attempts < 2 else 0.3),
                     "cfg_scale": 2.0,
                     "speed": 1.0
                 }
@@ -6143,11 +6157,16 @@ class TTSProcessor(TTSEngine):
             # check if is problematic
             params = {}
             if self.should_regenerate_gossip(npc_name, row['templateText_race_gender_hash']):
+                key = f"{npc_name}_{row['templateText_race_gender_hash']}"
+                attempts = 1
+                if key in self.problematic_gossip:
+                    attempts = self.problematic_gossip[key]["attempts"]
+
                 params = {
-                "temperature": 5.0,
-                "class_temperature": 0.0,
-                "cfg_scale": 2.0,
-                "speed": 1.0
+                    "temperature": (5.0 if attempts < 2 else 4.0),
+                    "class_temperature": (0.0 if attempts < 2 else 0.3),
+                    "cfg_scale": 2.0,
+                    "speed": 1.0
                 }
 
             generate_check, a_exp, a_path, _ = self.tts_gossip(df, module_name, npc_name, force_gen=False, free_memory=False, voice_to_clone=voice_sample, voice_to_clone_2=narrator_sample, detect_emotions=False, seed=default_seed, randomize_seed=randomize_seed, volume_match_sample=volume_match_sample, text_to_use=row['cleanedText'], cleaned_text_og=row['cleanedText'], voice_name=voice_name, voice_type=voice_type, **params)
