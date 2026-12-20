@@ -548,6 +548,13 @@ def detect_model_quantization(model_path: str) -> Optional[str]:
 
 def find_voice_sample(voice_name, voice_type='standard'):
     samples = {}
+
+    # fix for undead
+    if voice_name == "scourge_male":
+        voice_name = "forsaken_male"
+    if voice_name == "scourge_female":
+        voice_name = "forsaken_female"
+    
     for module in MODULE_NAMES:
         sample_path = Path("voices") / module / f"{voice_name}.mp3"
         if sample_path.exists():
@@ -574,6 +581,13 @@ def get_default_sample(voice_name, voice_type='standard'):
     Returns:
         Path to the default sample file if exists, None otherwise
     """
+
+    # fix for undead
+    if voice_name == "scourge_male":
+        voice_name = "forsaken_male"
+    if voice_name == "scourge_female":
+        voice_name = "forsaken_female"
+        
     game_samples = find_voice_sample(voice_name, voice_type)
     if game_samples.get('FromGame'):
         return str(game_samples.get('FromGame'))
