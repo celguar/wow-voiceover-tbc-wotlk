@@ -38,3 +38,4 @@ problematic_quests.json
 problematic_gossip.json
 generated_seeds.json
 *.exe
+/AI_VoiceOverData_TBC/generated
